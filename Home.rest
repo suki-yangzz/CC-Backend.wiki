@@ -1,0 +1,48 @@
+Welcome to the CC-Backend wiki!
+	1. Chain of Coffee is aimed to simulate how a cup of coffee is presented in front of you during the whole process. From the very beginning of growing coffee beans, you can enjoy the fun to roast and make a coffee as a barista in a coffeehouse. Based on your actual feelings during the planting period, we'll recommend different types of cafeteria nearby for you. Come and start your coffee journey right now!
+	2. Mainframes: / Features:
+		a. Login page (Meet you / Let me know you): 
+			i. Provide login awards as Beans
+			ii. Provide options to gather User moods/feelings
+		b. Main page: Based on what User chose in the first step, replace the background GIF and BGM accordingly.
+			i. Plant Room: This is where User collects his Beans (which grows based on System Time), and background can vary based on settings previously. For example, if User chose a urban environment before, we can provide the planting area as a balcony of a modern apartment.
+			ii. Coffee House: This is where User make their coffee (Latte, Cappuccino, etc.) from raw coffee beans. Different coffee requires different number of Beans, and coffee with higher level requires more Beans and lower possibility to make it. (Keep a period for making easy one around 3-4 days, and hard one around 1 week, which is better user experience. We can recommend one cafeteria per week and User can actually go during weekend, which has higher possibility to be a valid recommendation.)
+			iii. Barista Booklet: This is where User can refer to the whole combination of coffee they can make in our system. Provided with detailed coffee description and required materials information, we can also give them a brief understanding of what makes latte and cappuccino differ from each other, for example.
+			iv. Recommendations: (Title needs to be renamed.) This is where User can view all his own completed coffee, and at the time of completion, which cafeteria we've recommended to him during his experience. And also give a mark if User actually punch in or not. (打卡签到)
+			v. Shop: TBD, since payment is not allowed for personal Mini Program.
+	3. Scope:
+		a. User-specific Data Persistence:
+			i. Support user basic information, including username, gender, age, etc. Need to check what we can get from WeChat authorization.
+			ii. Log each choice by user when given question list, and make it into categories.
+			iii. Log each user event, including logon / logoff / action(collect Beans, make Coffee, browse detail in Booklet), everything we can get from user interaction.
+		b. Generic Requirements:
+			i. Background image and music can be varied based on environment variables.
+			ii. User can access his personal profile from upper right corner, no matter which page he is currently on.
+		c. Plant Room:
+			i. Use Beans as an atom element for now, later on we can extend Element into more options.
+			ii. Beans can grow more based on elapsed System time (diff between last logoff and current logon). Need a upper limit for total number of Beans which can grow.
+			iii. Provide detail popup page for different Bean details, such as product area and taste.
+			iv. User can collect Beans, and the number will be counted into his profile.
+		d. Coffee House:
+			i. Provided with `Make it now` action.
+			ii. After user clicks on it, give a list of available choices of completion, based on his current number of Beans.
+			iii. Then provided `Complete` action to consume the specified number of Beans and make a Coffee. With different level of difficulties, this step cannot always succeed. If failed, still consume the Beans.
+			iv. At the time of a successful completion, recommend one or two coffee shops to user, based on his historical event data. Refer to basic recommendation system for more details.
+		e. Booklet:
+			i. A display view for all supported coffee types with required materials and difficulty.
+			ii. A stamp can be marked on Coffee, if the user is already completed.
+		f. Recommendations:
+			i. A display view for all completed coffee journeys.
+			ii. The difference between Booklet and Recommendations is:
+				1) Booklet only supports whether this Coffee is completed or not. One Coffee can be completed for multiple times.
+				2) Recommendation is each process of completion. One recommendation means a whole journey from collecting Beans to a real coffee shop. That is, a stamp can be marked on Coffee shop icon. And we can provide more details on this journey, such as total length of the completion, etc.
+	4. Technique Requirements:
+		a. Support GPS location
+		b. Support BGM play
+		c. Support fetching System time
+		d. Support creating user account automatically if authorized in WeChat
+		e. Should not send the same question/choice to the same user twice. Need configure question pool probably and wisely.
+		f. Support basic recommendation system:
+			i. First list out all the categories, and give each category several candidates. Category styles can be 文艺、重金属、花园 etc. Each candidate must have a strong personalized style. We don't do chainstores.
+			ii. Then prepare a list of Y/N or A/B questions, which can easily recognize a user's personality or preference. Giving each category a score for each user.
+			iii. At the time of completion, sort out the category with the highest score. And pick one or two coffee shops from that category.
