@@ -9,6 +9,8 @@
 		e. age
 		f. location: {city, state, country, language}
 		g. deleted
+		h. created_timestamp
+		i. modified_timestamp
 	3. Element:
 		a. Type: BEAN/LEAF
 		b. Eid
